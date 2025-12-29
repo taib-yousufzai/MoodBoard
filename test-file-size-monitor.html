@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Size Monitor Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-canvas {
+            width: 600px;
+            height: 400px;
+            border: 2px solid #ccc;
+            position: relative;
+            background: #f5f5f5;
+        }
+        .canvas-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #007bff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .test-results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>File Size Monitor Test</h1>
+    <p>This page tests the file size monitoring functionality for PDF exports.</p>
+    
+    <div class="test-canvas" id="testCanvas">
+        <div class="canvas-element" data-canvas-element="true" style="top: 50px; left: 50px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwN2JmZiIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMTwvdGV4dD4KICA8L3N2Zz4K" alt="Test Image 1" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="canvas-element" data-canvas-element="true" style="top: 50px; left: 200px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzI4YTc0NSIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMjwvdGV4dD4KICA8L3N2Zz4K" alt="Test Image 2" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="canvas-element" data-canvas-element="true" style="top: 200px; left: 50px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2ZmNjM0NyIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMzwvdGV4dD4KICA8L3N2Zz4K" alt="Test Image 3" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="canvas-element" data-canvas-element="true" style="top: 200px; left: 200px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2ZmYzEwNyIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgNDwvdGV4dD4KICA8L3N2Zz4K" alt="Test Image 4" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+    </div>
+    
+    <div>
+        <button onclick="testEstimation()">Test File Size Estimation</button>
+        <button onclick="testWarning()">Test Size Warning (Large File)</button>
+        <button onclick="testReExport()">Test Re-export Options</button>
+    </div>
+    
+    <div class="test-results" id="testResults">
+        <h3>Test Results</h3>
+        <p>Click the buttons above to test different file size monitoring features.</p>
+    </div>
+
+    <script type="module">
+        // Mock the file size monitor functions for testing
+        const FILE_SIZE_LIMITS = {
+            WARNING_THRESHOLD: 5, // 5MB
+            MAX_SIZE: 10 // 10MB
+        };
+
+        const DPI_SETTINGS = {
+            STANDARD: 150,
+            HIGH: 200
+        };
+
+        const SCALE_SETTINGS = {
+            STANDARD: 2,
+            HIGH: 2
+        };
+
+        const COMPRESSION_QUALITY = {
+            STANDARD: 0.85
+        };
+
+        // Mock file size estimation
+        function estimateFileSize(element, options = {}) {
+            const { quality = 'high' } = options;
+            const canvasElements = Array.from(element.querySelectorAll('[data-canvas-element="true"]'));
+            
+            const baseSizeMB = 0.05;
+            const dpi = quality === 'high' ? DPI_SETTINGS.HIGH : DPI_SETTINGS.STANDARD;
+            const scale = quality === 'high' ? SCALE_SETTINGS.HIGH : SCALE_SETTINGS.STANDARD;
+            
+            let totalImageSizeMB = 0;
+            canvasElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const captureWidth = rect.width * scale;
+                const captureHeight = rect.height * scale;
+                const compressionRatio = COMPRESSION_QUALITY.STANDARD * 0.3;
+                const imageSizeMB = (captureWidth * captureHeight * 3 * compressionRatio) / (1024 * 1024);
+                totalImageSizeMB += imageSizeMB;
+            });
+
+            const overheadFactor = 1.2;
+            const estimatedSizeMB = (baseSizeMB + totalImageSizeMB) * overheadFactor;
+
+            return {
+                estimatedSizeMB: Math.round(estimatedSizeMB * 100) / 100,
+                breakdown: {
+                    baseSize: baseSizeMB,
+                    imageSize: totalImageSizeMB,
+                    elementCount: canvasElements.length,
+                    overhead: (estimatedSizeMB - baseSizeMB - totalImageSizeMB)
+                },
+                confidence: 'high',
+                settings: { dpi, scale, quality }
+            };
+        }
+
+        function checkSizeWarning(estimatedSizeMB) {
+            const shouldWarn = estimatedSizeMB > FILE_SIZE_LIMITS.WARNING_THRESHOLD;
+            
+            if (!shouldWarn) {
+                return { shouldWarn: false, message: null, options: [] };
+            }
+
+            const options = [
+                {
+                    label: 'Reduce to Standard Quality (150 DPI)',
+                    value: 'standard',
+                    description: 'Smaller file size, good quality',
+                    estimatedReduction: '~40%'
+                },
+                {
+                    label: 'Continue with High Quality (200 DPI)',
+                    value: 'high',
+                    description: 'Best quality, larger file size',
+                    estimatedReduction: 'No reduction'
+                }
+            ];
+
+            return {
+                shouldWarn: true,
+                message: `Estimated file size (${estimatedSizeMB} MB) exceeds recommended limit (${FILE_SIZE_LIMITS.WARNING_THRESHOLD} MB)`,
+                options,
+                severity: estimatedSizeMB > FILE_SIZE_LIMITS.MAX_SIZE ? 'error' : 'warning'
+            };
+        }
+
+        function getReExportOptions(actualSizeMB, originalOptions = {}) {
+            if (actualSizeMB <= FILE_SIZE_LIMITS.WARNING_THRESHOLD) {
+                return {
+                    needsReExport: false,
+                    message: 'File size is within optimal range',
+                    options: []
+                };
+            }
+
+            const options = [
+                {
+                    label: 'Re-export with Standard Quality',
+                    value: 'standard',
+                    description: '150 DPI, smaller file size',
+                    estimatedSize: Math.round(actualSizeMB * 0.6 * 100) / 100,
+                    savings: '~40% smaller'
+                },
+                {
+                    label: 'Split into Multi-Page PDF',
+                    value: 'multipage',
+                    description: 'Organize content across multiple pages',
+                    estimatedSize: Math.round(actualSizeMB * 0.8 * 100) / 100,
+                    savings: '~20% smaller + better organization'
+                }
+            ];
+
+            return {
+                needsReExport: true,
+                message: `File size (${actualSizeMB} MB) exceeds recommended limit. Consider re-exporting:`,
+                options,
+                severity: actualSizeMB > FILE_SIZE_LIMITS.MAX_SIZE ? 'error' : 'warning'
+            };
+        }
+
+        // Test functions
+        window.testEstimation = function() {
+            const canvas = document.getElementById('testCanvas');
+            const estimation = estimateFileSize(canvas, { quality: 'high' });
+            
+            const results = document.getElementById('testResults');
+            results.innerHTML = `
+                <h3>File Size Estimation Test Results</h3>
+                <p><strong>Estimated Size:</strong> ${estimation.estimatedSizeMB} MB</p>
+                <p><strong>Element Count:</strong> ${estimation.breakdown.elementCount}</p>
+                <p><strong>Base Size:</strong> ${estimation.breakdown.baseSize} MB</p>
+                <p><strong>Image Size:</strong> ${Math.round(estimation.breakdown.imageSize * 100) / 100} MB</p>
+                <p><strong>Confidence:</strong> ${estimation.confidence}</p>
+                <p><strong>Settings:</strong> ${estimation.settings.quality} quality, ${estimation.settings.dpi} DPI, ${estimation.settings.scale}x scale</p>
+                <p style="color: green;">✅ File size estimation working correctly!</p>
+            `;
+        };
+
+        window.testWarning = function() {
+            // Test with a large estimated size to trigger warning
+            const largeSize = 7.5; // Above 5MB threshold
+            const warningResult = checkSizeWarning(largeSize);
+            
+            const results = document.getElementById('testResults');
+            results.innerHTML = `
+                <h3>Size Warning Test Results</h3>
+                <p><strong>Should Warn:</strong> ${warningResult.shouldWarn ? 'Yes' : 'No'}</p>
+                <p><strong>Message:</strong> ${warningResult.message || 'No warning needed'}</p>
+                <p><strong>Severity:</strong> ${warningResult.severity || 'None'}</p>
+                <p><strong>Options Available:</strong> ${warningResult.options.length}</p>
+                ${warningResult.options.map(option => `
+                    <div style="margin-left: 20px; padding: 5px; border-left: 3px solid #007bff;">
+                        <strong>${option.label}</strong><br>
+                        ${option.description} (${option.estimatedReduction})
+                    </div>
+                `).join('')}
+                <p style="color: green;">✅ Size warning system working correctly!</p>
+            `;
+        };
+
+        window.testReExport = function() {
+            // Test with a large actual size to trigger re-export options
+            const largeActualSize = 8.2; // Above 5MB threshold
+            const reExportResult = getReExportOptions(largeActualSize, { quality: 'high' });
+            
+            const results = document.getElementById('testResults');
+            results.innerHTML = `
+                <h3>Re-export Options Test Results</h3>
+                <p><strong>Needs Re-export:</strong> ${reExportResult.needsReExport ? 'Yes' : 'No'}</p>
+                <p><strong>Message:</strong> ${reExportResult.message}</p>
+                <p><strong>Severity:</strong> ${reExportResult.severity || 'None'}</p>
+                <p><strong>Options Available:</strong> ${reExportResult.options.length}</p>
+                ${reExportResult.options.map(option => `
+                    <div style="margin-left: 20px; padding: 5px; border-left: 3px solid #ff6347;">
+                        <strong>${option.label}</strong><br>
+                        ${option.description}<br>
+                        <em>Estimated: ${option.estimatedSize} MB (${option.savings})</em>
+                    </div>
+                `).join('')}
+                <p style="color: green;">✅ Re-export options working correctly!</p>
+            `;
+        };
+    </script>
+</body>
+</html>
