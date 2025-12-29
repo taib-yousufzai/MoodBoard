@@ -2,13 +2,13 @@
 
 A comprehensive web application that automatically generates multi-page, designer-quality PDF proposals for interior design projects. The app creates complete professional presentations including mood boards, concepts, materials, budget, and timeline based on minimal user inputs.
 
-## 🚀 Quick Start
+## Quick Start
 
 **See [QUICK-START.md](./QUICK-START.md) for the fastest way to get started with your local images!**
 
-## ✨ Key Features
+## Key Features
 
-### 🚀 Auto-Generated Proposal Pages
+### Auto-Generated Proposal Pages
 - **Cover Page** with brand identity and project overview
 - **Table of Contents** with professional navigation
 - **About Company** showcasing your expertise
@@ -21,20 +21,20 @@ A comprehensive web application that automatically generates multi-page, designe
 - **Project Timeline** with phases and milestones
 - **Contact & Next Steps** with clear call-to-action
 
-### 🎨 Intelligent Design Generation
+### Intelligent Design Generation
 - **Auto-Curated Images**: No drag & drop - AI selects perfect images
 - **Fixed Designer Layouts**: Professional, rounded shapes on neutral backgrounds
 - **Auto Color Palettes**: 4-5 colors extracted from selected images
 - **Style-Based Materials**: Selections match chosen design style
 - **Smart Budget Ranges**: Detailed breakdowns for Basic, Standard, Premium, Luxury
 
-### 📄 Professional Output
+### Professional Output
 - **Print-Ready PDF**: A4 format, multi-page document
 - **High-Resolution Images**: Quality suitable for client presentations
 - **Brand-Consistent Typography**: Professional fonts and spacing
 - **Complete Proposals**: 10+ pages of comprehensive content
 
-### 🎯 User Experience
+### User Experience
 - **Minimal Input Required**: Just project details, rooms, style, and budget
 - **No Design Skills Needed**: App handles all layout and design decisions
 - **Fast Generation**: Complete proposals in under 2 minutes
