@@ -79,7 +79,7 @@ const CoverPage = ({ proposalData }) => {
                 <div className="text-center text-white">
                     <h1 className="text-4xl md:text-5xl font-light tracking-[0.15em] uppercase mb-2" 
                         style={{ fontFamily: "'Playfair Display', serif" }}>
-                        Lifeasy Interior
+                        Brass Space Interior Solution
                     </h1>
                     <h2 className="text-6xl md:text-7xl font-light tracking-[0.2em] uppercase leading-none"
                         style={{ fontFamily: "'Playfair Display', serif" }}>

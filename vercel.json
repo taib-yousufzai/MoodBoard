@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "name": "brass-space-mood-board",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/assets/(.*)",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_FIREBASE_API_KEY": "@moodboard-firebase-api-key",
+    "VITE_FIREBASE_AUTH_DOMAIN": "@moodboard-firebase-auth-domain",
+    "VITE_FIREBASE_PROJECT_ID": "@moodboard-firebase-project-id",
+    "VITE_FIREBASE_STORAGE_BUCKET": "@moodboard-firebase-storage-bucket",
+    "VITE_FIREBASE_MESSAGING_SENDER_ID": "@moodboard-firebase-messaging-sender-id",
+    "VITE_FIREBASE_APP_ID": "@moodboard-firebase-app-id",
+    "VITE_FIREBASE_MEASUREMENT_ID": "@moodboard-firebase-measurement-id"
+  }
+}

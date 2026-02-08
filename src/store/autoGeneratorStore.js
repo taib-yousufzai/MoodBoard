@@ -48,8 +48,8 @@ const useAutoGeneratorStore = create((set, get) => ({
     isGenerating: false,
     generationProgress: 0,
 
-    // Company/Brand settings
-    companyName: 'Lifeasy Interior',
+    // Company/Brand settings - Brass Space Interior Solution
+    companyName: 'Brass Space Interior Solution',
     companyTagline: 'Transforming Spaces, Creating Dreams',
     companyLogo: '',
     companyAddress: '3 Branches Across Delhi NCR',
@@ -68,8 +68,8 @@ const useAutoGeneratorStore = create((set, get) => ({
         }
     ],
     companyPhone: '858-688-2266, 858-688-2299',
-    companyEmail: 'info@lifeasyinterior.com',
-    companyWebsite: 'lifeasyinterior.com',
+    companyEmail: 'info@brassspace.com', // Brass Space Interior Solution contact
+    companyWebsite: 'brassspace.com', // Brass Space Interior Solution website
 
     // Export settings
     includeLogo: false,
